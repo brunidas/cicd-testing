@@ -1,0 +1,25 @@
+name: Cached Tests 2
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: self-hosted
+    
+    steps:
+    - uses: actions/checkout@v5
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v5
+      with:
+        node-version: '22'
+    
+    - name: Install dependencies
+      run: npm ci --prefer-offline
+    
+    - name: Run tests
+      run: npm test
